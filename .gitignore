@@ -33,6 +33,10 @@ backend/data/raw/
 backend/data/cache/
 backend/data/preprocessed/
 
+# Demo video (hosted on Google Drive)
+demo_video.mov
+*.mov
+
 # IDE
 .vscode/
 .idea/

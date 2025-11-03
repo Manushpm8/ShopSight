@@ -23,7 +23,7 @@ A prototype dashboard for intelligent e-commerce analytics powered by LLMs, demo
 
 ## 📹 Demo Video
 
-> **[📺 Watch Demo Video](./demo-video.mov)** - 2 minute walkthrough showing search → analytics → AI agent interaction
+> **[📺 Watch Demo Video](https://drive.google.com/file/d/1QAmSibZaO6Be-EpHS1MgVNUlnwJKegQV/view?usp=sharing)** - 2 minute walkthrough showing search → analytics → AI agent interaction
 
 ## 🎯 Project Overview
 
@@ -396,7 +396,6 @@ ShopSight/
 │   ├── next.config.ts          # Next.js config
 │   ├── tsconfig.json           # TypeScript config
 │   └── node_modules/           # NPM packages (gitignored)
-├── demo_video.mov              # Demo walkthrough
 ├── README.md                   # This file
 └── .gitignore                  # Git ignore rules
 ```
