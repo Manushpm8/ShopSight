@@ -3,32 +3,13 @@ AI Agent Router - Conversational analytics agent
 Provides contextual insights about products through natural conversation
 """
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
 from typing import List, Dict, Any, Optional
 from services.data_processor import data_processor
 from services.llm_service import LLMService
+from models.schemas import Message, AgentRequest, AgentResponse
 import json
 
 router = APIRouter(prefix="/agent", tags=["agent"])
-
-
-class Message(BaseModel):
-    """Chat message"""
-    role: str  # "user" or "assistant"
-    content: str
-
-
-class AgentRequest(BaseModel):
-    """Request for AI agent"""
-    article_id: str
-    question: str
-    conversation_history: List[Message] = []
-
-
-class AgentResponse(BaseModel):
-    """Response from AI agent"""
-    answer: str
-    context_used: Dict[str, Any]
 
 
 @router.post("/ask", response_model=AgentResponse)

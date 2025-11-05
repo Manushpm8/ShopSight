@@ -6,7 +6,10 @@ import os
 import json
 from typing import Dict, List, Any, Optional
 from openai import OpenAI
-from pydantic import BaseModel
+from models.schemas import (
+    LLMSearchQueryParse,
+    LLMInsightsGeneration,
+)
 
 # Check if API key is set
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
@@ -18,27 +21,7 @@ else:
     client = OpenAI(api_key=OPENAI_API_KEY)
 
 
-# Structured output schemas
-class SearchQueryParse(BaseModel):
-    """Structured output for search query parsing"""
-    product_type: str | None = None
-    product_group: str | None = None
-    section: str | None = None
-    color: str | None = None
-    keywords: List[str] = []
-
-
-class Insight(BaseModel):
-    """Single insight structure"""
-    type: str  # "trend", "anomaly", "recommendation"
-    title: str
-    description: str
-
-
-class InsightsGeneration(BaseModel):
-    """Structured output for insights generation"""
-    summary: str
-    insights: List[Insight]
+# Structured output schemas are defined in models/schemas.py
 
 
 class LLMService:
@@ -72,7 +55,7 @@ class LLMService:
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": f"Parse: {query}"}
             ],
-            response_format=SearchQueryParse,
+            response_format=LLMSearchQueryParse,
             temperature=0.3,
             max_tokens=300
         )
@@ -146,7 +129,7 @@ class LLMService:
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": f"Analyze this product's sales data:\n{json.dumps(data_summary, indent=2)}"}
             ],
-            response_format=InsightsGeneration,
+            response_format=LLMInsightsGeneration,
             temperature=0.7,
             max_tokens=800
         )

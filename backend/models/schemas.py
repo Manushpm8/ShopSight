@@ -96,3 +96,53 @@ class SegmentationResponse(BaseModel):
     segments: List[CustomerSegment]
     method: str = "mocked"
 
+
+# -----------------------------
+# Agent conversation schemas
+# -----------------------------
+
+class Message(BaseModel):
+    """Chat message for agent conversation"""
+    role: str  # "user" or "assistant"
+    content: str
+
+
+class AgentRequest(BaseModel):
+    """Request payload for AI agent"""
+    article_id: str
+    question: str
+    conversation_history: List[Message] = []
+
+
+class AgentResponse(BaseModel):
+    """Response payload from AI agent"""
+    answer: str
+    context_used: Dict[str, Any]
+
+
+# -----------------------------
+# LLM structured output schemas
+# (used internally by LLMService)
+# -----------------------------
+
+class LLMSearchQueryParse(BaseModel):
+    """LLM-structured output for search parsing"""
+    product_type: Optional[str] = None
+    product_group: Optional[str] = None
+    section: Optional[str] = None
+    color: Optional[str] = None
+    keywords: List[str] = []
+
+
+class LLMInsight(BaseModel):
+    """LLM-structured single insight (lean version)"""
+    type: str  # "trend", "anomaly", "recommendation"
+    title: str
+    description: str
+
+
+class LLMInsightsGeneration(BaseModel):
+    """LLM-structured output for insights generation"""
+    summary: str
+    insights: List[LLMInsight]
+
